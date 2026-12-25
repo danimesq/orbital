@@ -108,6 +108,10 @@ pub struct OrbitalScheme {
 }
 
 impl OrbitalScheme {
+    pub(crate) fn has_windows(&self) -> bool {
+        !self.windows.is_empty()
+    }
+
     pub(crate) fn new(compositor: Compositor, config: Rc<Config>) -> Result<OrbitalScheme, String> {
         let scale = NonZero::new(compositor.scale()).unwrap_or(NonZero::new(1).unwrap());
         let load_image = |path| {
