@@ -1,10 +1,5 @@
 [unit]
 description = "ARMv7 Orbital display smoke session"
-requires_weak = [
-    "10_inputd.service",
-    "20_graphics.target",
-]
-
 [service]
 cmd = "orbital"
 args = ["ion"]
