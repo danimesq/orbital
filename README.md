@@ -60,6 +60,29 @@ To learn how to contribute to this system component you need to read the followi
 
 - [CONTRIBUTING.md](https://gitlab.redox-os.org/redox-os/redox/-/blob/master/CONTRIBUTING.md)
 
+## ARMv7 Redox cross-compilation
+
+Orbital can be cross-compiled for the Allwinner H3 userspace target once the
+matching Redox Rust target, GCC/binutils and relibc sysroot have been built by
+the Redox repository. The target ABI is ARMv7-A EABI hard-float (Cortex-A7,
+VFPv4/NEON).
+
+From the Redox build-system checkout:
+
+```sh
+export TARGET=armv7-unknown-redox
+export REDOXER_TOOLCHAIN="$REDOX_ROOT/prefix/armv7-unknown-redox/sysroot"
+redoxer env cargo check --target "$TARGET"
+```
+
+The `redox/gui/orbital` recipe uses this fork and the matching `base` fork
+for `graphics-ipc` and `inputd`. Include `libxkbcommon` in the ARMv7
+package graph because the default Wayland feature is enabled.
+
+Successful cross-compilation does not imply that the H3 has a working DRM,
+framebuffer or HDMI driver. Running Orbital on the board remains a separate
+hardware/display milestone.
+
 ## Development
 
 To learn how to do development with this system component inside the Redox build system you need to read the [Build System](https://doc.redox-os.org/book/build-system-reference.html) and [Coding and Building](https://doc.redox-os.org/book/coding-and-building.html) pages.
