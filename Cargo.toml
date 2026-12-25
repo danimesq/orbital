@@ -11,8 +11,8 @@ edition = "2024"
 [dependencies]
 drm = "0.15"
 drm-ffi = "0.9.1"
-graphics-ipc = { git = "https://github.com/danimesq/base.git" }
-inputd = { git = "https://github.com/danimesq/base.git" }
+graphics-ipc = { git = "https://github.com/danimesq/base.git", rev = "4e9c7c4b7eff2a4b2637b94a599b75feda662527", package = "graphics-ipc" }
+inputd = { git = "https://github.com/danimesq/base.git", rev = "4e9c7c4b7eff2a4b2637b94a599b75feda662527", package = "inputd" }
 log = "0.4.14"
 orbclient = { version = "0.4.4", features = ["image"] }
 orbfont = "0.4"
@@ -33,6 +33,6 @@ smithay = { version = "0.7.1", default-features = false, features = ["wayland_fr
 [features]
 default = ["wayland"]
 wayland = ["smithay"]
-[patch."https://gitlab.redox-os.org/redox-os/base.git" ]
-#graphics-ipc = { path = "../../../core/base/source/drivers/graphics/graphics-ipc" }
-#inputd = { path = "../../../core/base/source/drivers/inputd" }
+[patch."https://github.com/danimesq/base.git"]
+#graphics-ipc = { path = "../base/drivers/graphics/graphics-ipc" }
+#inputd = { path = "../base/drivers/inputd" }
