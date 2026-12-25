@@ -26,7 +26,11 @@ test.
 ## 🌈 Fork dependencies
 
 - The crate's repository metadata points to `danimesq/orbital`.
-- `graphics-ipc` and `inputd` are fetched from `danimesq/base`.
+- `graphics-ipc` and `inputd` are fetched from `danimesq/base` at the
+  explicit revision `4e9c7c4b7eff2a4b2637b94a599b75feda662527`.
+- `Cargo.lock` pins all five transitive packages from that same base commit
+  (`common`, `daemon`, `graphics-ipc`, `inputd` and `scheme-utils`),
+  keeping `cargo --locked` aligned with the fork URL and revision.
 - `redox-log` remains on its upstream repository because no
   `danimesq/redox-log` fork exists in the current account repositories.
 - `orbclient` remains a crates.io dependency; no maintained fork is assumed.
