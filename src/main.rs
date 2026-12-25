@@ -3,7 +3,7 @@
 
 use log::{error, info, warn};
 use redox_log::{OutputBuilder, RedoxLogger};
-use std::{env, process::Command, rc::Rc};
+use std::{env, fs::OpenOptions, io::Write, process::Command, rc::Rc};
 
 use config::Config;
 use core::Orbital;
@@ -19,6 +19,22 @@ mod window;
 mod window_order;
 
 /// Run orbital main event loop, starting a login command before entering the event loop.
+fn armv7_display_smoke_marker(vt: &str, scheme_name: &str) {
+    if env::var_os("ARMV7_ORBITAL_SMOKE").is_none() {
+        return;
+    }
+
+    if let Ok(mut debug) = OpenOptions::new()
+        .write(true)
+        .open("/scheme/debug/no-preserve")
+    {
+        let _ = writeln!(
+            debug,
+            "ARMV7: ORBITAL_DISPLAY_OPENED vt={vt} scheme={scheme_name}"
+        );
+    }
+}
+
 fn orbital() -> Result<(), String> {
     // Ignore possible errors while enabling logging
     let _ = RedoxLogger::new()
@@ -53,6 +69,8 @@ fn orbital() -> Result<(), String> {
 
     let orbital = Orbital::open_display(config)
         .map_err(|e| format!("could not open display, caused by: {}", e))?;
+
+    armv7_display_smoke_marker(&vt, &scheme_name);
 
     match Command::new("inputd").arg("-A").arg(&vt).status() {
         Ok(status) => {
