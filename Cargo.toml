@@ -4,15 +4,15 @@ description = "The Orbital Windowing System and Compositor"
 license-file = "LICENSE"
 name = "orbital"
 readme = "README.md"
-repository = "https://gitlab.redox-os.org/redox-os/orbital"
+repository = "https://github.com/danimesq/orbital"
 version = "0.1.0"
 edition = "2024"
 
 [dependencies]
 drm = "0.15"
 drm-ffi = "0.9.1"
-graphics-ipc = { git = "https://gitlab.redox-os.org/redox-os/base.git" }
-inputd = { git = "https://gitlab.redox-os.org/redox-os/base.git" }
+graphics-ipc = { git = "https://github.com/danimesq/base.git" }
+inputd = { git = "https://github.com/danimesq/base.git" }
 log = "0.4.14"
 orbclient = { version = "0.4.4", features = ["image"] }
 orbfont = "0.4"
