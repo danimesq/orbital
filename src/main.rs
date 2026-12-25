@@ -24,15 +24,16 @@ fn armv7_display_smoke_marker(vt: &str, scheme_name: &str) {
         return;
     }
 
+    let message = format!("ARMV7: ORBITAL_DISPLAY_OPENED vt={vt} scheme={scheme_name}");
     if let Ok(mut debug) = OpenOptions::new()
         .write(true)
         .open("/scheme/debug/no-preserve")
     {
-        let _ = writeln!(
-            debug,
-            "ARMV7: ORBITAL_DISPLAY_OPENED vt={vt} scheme={scheme_name}"
-        );
+        if writeln!(debug, "{message}").is_ok() {
+            return;
+        }
     }
+    eprintln!("{message}");
 }
 
 fn orbital() -> Result<(), String> {
