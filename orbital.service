@@ -1,0 +1,15 @@
+[unit]
+description = "ARMv7 Orbital display smoke session"
+requires_weak = [
+    "10_inputd.service",
+    "20_graphics.target",
+]
+
+[service]
+cmd = "orbital"
+args = ["ion"]
+type = "oneshot_async"
+
+[service.envs]
+VT = "1"
+ARMV7_ORBITAL_SMOKE = "1"
