@@ -19,4 +19,5 @@ test:redox:
 # frontend. The ARMv7 H3 recipe uses this same minimal feature set.
 test:minimal-redox-build:
   script:
+  - redoxer pkg libxkbcommon
   - redoxer build --no-default-features
