@@ -1,5 +1,6 @@
 use std::{
     collections::{HashMap, VecDeque},
+    fs::OpenOptions,
     io::{self, Write},
     mem,
     os::unix::io::AsRawFd,
@@ -69,6 +70,7 @@ pub struct Orbital {
     pub(crate) handler: OrbitalScheme,
     handles: HashMap<usize, Handle>,
     next_id: usize,
+    armv7_smoke_frame_submitted: bool,
     #[cfg(feature = "wayland")]
     pub(crate) wayland: crate::wayland::WaylandState,
     #[cfg(feature = "wayland")]
@@ -119,6 +121,7 @@ impl Orbital {
             handler,
             handles: HashMap::new(),
             next_id: 0,
+            armv7_smoke_frame_submitted: false,
             #[cfg(feature = "wayland")]
             wayland: wayland,
             #[cfg(feature = "wayland")]
@@ -719,6 +722,27 @@ impl Orbital {
         self.handle_wayland_events();
 
         self.handler.redraw();
+
+        // In the ARMv7 QEMU acceptance lane, opening KMS is not enough:
+        // require a real Orbital window and a completed compositor redraw.
+        if !self.armv7_smoke_frame_submitted
+            && std::env::var_os("ARMV7_ORBITAL_SMOKE").is_some()
+            && self.handler.has_windows()
+        {
+            const MARKER: &str = "ARMV7: ORBITAL_FIRST_FRAME_SUBMITTED";
+            let mut emitted = false;
+            if let Ok(mut debug) = OpenOptions::new()
+                .write(true)
+                .open("/scheme/debug/no-preserve")
+            {
+                emitted = writeln!(debug, "{MARKER}").is_ok();
+            }
+            if !emitted {
+                eprintln!("{MARKER}");
+            }
+            self.armv7_smoke_frame_submitted = true;
+        }
+
         Ok(())
     }
 }
